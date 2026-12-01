@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
 
 body {
-    /* --- AQUÍ ESTÁ TU FONDO --- */
     background-image: url('fondo_Vault.jpeg'); 
     background-size: cover; 
     background-position: center; 
@@ -77,7 +76,6 @@ body {
     margin-bottom: 25px;
 }
 
-/* Estilos compartidos para botones y enlaces */
 .btn {
     background: #2a2c2e;
     color: #b0b0b0;
@@ -90,21 +88,14 @@ body {
     cursor: pointer;
     transition: all 0.3s ease;
     border-left: 4px solid #555;
-    text-decoration: none; /* Quita el subrayado de los enlaces */
+    text-decoration: none;
     display: block;
     box-sizing: border-box;
     position: relative;
 }
 
-/* Arreglo para que <summary> no muestre la flechita nativa */
-summary::-webkit-details-marker {
-    display: none;
-}
-summary {
-    list-style: none;
-    outline: none;
-    display: block;
-}
+summary::-webkit-details-marker { display: none; }
+summary { list-style: none; outline: none; display: block; }
 
 .btn:hover {
     background: #3a3c3e;
@@ -125,7 +116,6 @@ summary {
     box-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
 }
 
-/* --- DISEÑO DEL SUBMENÚ --- */
 .dropdown-content {
     position: absolute;
     top: 100%;
@@ -161,7 +151,6 @@ summary {
     text-shadow: 0 0 5px #fff;
 }
 
-/* --- SECCIONES INFERIORES --- */
 .bottom-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -211,158 +200,10 @@ summary {
     transform: translateX(5px);
 }
 
-/* --- ESTILO REvan HK47 --- */
-#chat-widget {
-    position: fixed; 
-    bottom: 20px; 
-    right: 20px; 
-    width: 320px;
-    background: rgba(20, 22, 24, 0.95); 
-    border: 2px solid #800000;
-    border-radius: 10px; 
-    font-family: 'Share Tech Mono', monospace; 
-    z-index: 1000;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.8);
-}
+/* ========================================= */
+/* NUEVO ESTILO DEL CHAT Y BOTÓN FLOTANTE     */
+/* ========================================= */
 
-#chat-header { 
-    background: #800000; 
-    color: white; 
-    padding: 10px; 
-    font-weight: bold; 
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-    font-family: 'Orbitron', sans-serif;
-}
-
-#chat-messages { 
-    height: 200px; 
-    overflow-y: auto; 
-    padding: 10px; 
-    display: flex; 
-    flex-direction: column; 
-}
-
-.user-msg { 
-    color: #ff4d4d; 
-    text-align: right; 
-    margin: 5px 0; 
-    background: rgba(255, 77, 77, 0.1);
-    padding: 5px 8px;
-    border-radius: 5px;
-    align-self: flex-end;
-}
-
-.bot-msg { 
-    color: #d1d1d1; 
-    margin: 5px 0; 
-    background: rgba(255, 255, 255, 0.05);
-    padding: 5px 8px;
-    border-radius: 5px;
-    align-self: flex-start;
-}
-
-#chat-suggestions { 
-    display: flex; 
-    flex-wrap: wrap; 
-    gap: 5px; 
-    padding: 10px; 
-    border-top: 1px solid #333; 
-}
-
-.suggestion-btn { 
-    background: #1a1c1e; 
-    color: #ff4d4d; 
-    border: 1px solid #800000; 
-    border-radius: 15px; 
-    padding: 5px 10px; 
-    font-size: 11px; 
-    cursor: pointer; 
-    font-family: 'Share Tech Mono', monospace;
-    transition: 0.2s;
-}
-
-.suggestion-btn:hover { 
-    background: #800000; 
-    color: white; 
-}
-
-#chat-input-area { 
-    display: flex; 
-    padding: 10px; 
-    border-top: 1px solid #333;
-}
-
-#chat-input { 
-    flex: 1; 
-    background: #111; 
-    border: 1px solid #444; 
-    color: white; 
-    padding: 8px; 
-    font-family: 'Share Tech Mono', monospace;
-}
-
-#chat-send { 
-    background: #800000; 
-    color: white; 
-    border: none; 
-    padding: 8px 15px; 
-    cursor: pointer; 
-    font-family: 'Share Tech Mono', monospace;
-}
-
-#chat-send:hover {
-    background: #ff4d4d;
-}
-/* Diseño adaptativo para moviles y tablet supercalifractilistico espialidoso*/
-
-
-@media (max-width: 768px) {
-    
-    
-    .hud-container {
-        width: 95%;
-        padding: 15px;
-    }
-
-    
-    .profile-card {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .profile-info {
-        margin-left: 0;
-        margin-top: 20px;
-    }
-
-    
-    .hud-buttons {
-        grid-template-columns: 1fr;
-    }
-
-    .bottom-grid {
-        grid-template-columns: 1fr;
-    }
-
-   /* ajuste de la pantala */
-    .hud-header h1 {
-        font-size: 1.5rem;
-        letter-spacing: 2px;
-    }
-
-    
-    #chat-widget {
-        width: 90%;
-        right: 5%;
-        bottom: 10px;
-    }
-}
-
-
-
-
-/* --- DISEÑO DEL BOTÓN FLOTANTE --- */
 #chat-toggle-btn {
     position: fixed; 
     bottom: 20px; 
@@ -381,13 +222,12 @@ summary {
 }
 #chat-toggle-btn:hover { transform: scale(1.1); background: #ff4d4d; }
 
-/* --- VENTANA DEL CHAT (OCULTA POR DEFECTO) --- */
 #chat-widget {
     position: fixed; 
     bottom: 90px; 
     right: 20px; 
     width: 320px;
-    background: rgba(20, 22, 24, 0.95); /* Fondo oscuro restaurado */
+    background: rgba(20, 22, 24, 0.95); 
     border: 2px solid #800000;
     border-radius: 10px; 
     font-family: 'Share Tech Mono', monospace; 
@@ -399,14 +239,12 @@ summary {
     transform-origin: bottom right;
 }
 
-/* Clase para ocultar el chat */
 #chat-widget.hidden {
     opacity: 0;
     transform: scale(0);
     pointer-events: none;
 }
 
-/* Cabecera del chat */
 #chat-header { 
     background: #800000; 
     color: white; 
@@ -421,14 +259,13 @@ summary {
 #close-chat { cursor: pointer; color: #ff4d4d; }
 #close-chat:hover { color: white; }
 
-/* Mensajes */
 #chat-messages { 
     height: 200px; 
     overflow-y: auto; 
     padding: 10px; 
     display: flex; 
     flex-direction: column; 
-    background: #111; /* Fondo de los mensajes */
+    background: #111;
 }
 
 .user-msg { 
@@ -452,7 +289,6 @@ summary {
     max-width: 85%;
 }
 
-/* Sugerencias */
 #chat-suggestions { 
     display: flex; 
     flex-wrap: wrap; 
@@ -472,12 +308,13 @@ summary {
 }
 .suggestion-btn:hover { background: #800000; color: white; }
 
-/* Input */
 #chat-input-area { 
     display: flex; 
     padding: 10px; 
     border-top: 1px solid #333;
     background: #1a1c1e;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
 }
 #chat-input { 
     flex: 1; 
@@ -496,3 +333,50 @@ summary {
     font-family: 'Share Tech Mono', monospace;
 }
 #chat-send:hover { background: #ff4d4d; }
+
+/* ========================================= */
+/* DISEÑO RESPONSIVO (MÓVILES Y TABLETS)     */
+/* ========================================= */
+@media (max-width: 768px) {
+    .hud-container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-info {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+
+    .hud-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hud-header h1 {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+
+    #chat-widget {
+        width: 90%;
+        right: 5%;
+        bottom: 80px;
+    }
+
+    #chat-toggle-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        bottom: 15px;
+        right: 15px;
+    }
+}
