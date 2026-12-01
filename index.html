@@ -79,49 +79,70 @@
     </div>
 
     
-    
-    <!-- Ventana del Chat -->
-    <div id="chat-widget">
-        <div id="chat-header"> == Revan Nerevar Pip-Bot ==
-        <div id="chat-messages">
+        <!-- Botón Flotante para abrir/cerrar el chat -->
+    <button id="chat-toggle-btn">🤖</button>
+
+    <!-- Ventana del Chat (Inicia oculta gracias a la clase 'hidden') -->
+    <div id="chat-widget" class="hidden">
+        <div id="chat-header">
+            <span>== Revan Nerevar Pip-Bot ==</span>
+            <span id="close-chat">✖</span>
         </div>
+        
+        <div id="chat-messages">
+            <div class="bot-msg">Bienvenido soy Revan Nerevarine pip-bot-Hk47, en que puedo Ayudarte? Quieres saber de mi o de mi Creador?</div>
+        </div>
+        
         <div id="chat-suggestions">
             <button class="suggestion-btn" onclick="enviarMensaje('Hola')">Saludar 👋</button>
             <button class="suggestion-btn" onclick="enviarMensaje('Quien es tu creador')">Sobre el creador 👤</button>
             <button class="suggestion-btn" onclick="enviarMensaje('Cuentame de tus proyectos')">Proyectos ⚙️</button>
         </div>
+        
         <div id="chat-input-area">
             <input type="text" id="chat-input" placeholder="Escribe tu mensaje...">
             <button id="chat-send">Enviar</button>
         </div>
     </div>
 
-   
     <script>
-        // ¡AQUÍ ESTÁ CONECTANdo a Render mi bot Revan!
+        // ¡AQUÍ ESTÁ CONECTADO a Render mi bot Revan!
         const API_URL = 'https://revan-chatbot.onrender.com/chat'; 
 
         const chatInput = document.getElementById('chat-input');
         const chatSend = document.getElementById('chat-send');
         const chatMessages = document.getElementById('chat-messages');
 
+        // --- Lógica para abrir y cerrar el chat ---
+        const chatWidget = document.getElementById('chat-widget');
+        const toggleBtn = document.getElementById('chat-toggle-btn');
+        const closeChat = document.getElementById('close-chat');
+
+        // Abrir/Cerrar al hacer clic en el botón flotante
+        toggleBtn.addEventListener('click', () => {
+            chatWidget.classList.toggle('hidden');
+        });
+
+        // Cerrar al hacer clic en la "X"
+        closeChat.addEventListener('click', () => {
+            chatWidget.classList.add('hidden');
+        });
+
+        // --- Lógica para enviar mensajes ---
         async function enviarMensaje(texto) {
             if (!texto) return;
             
-            // Mostrar el mensaje del usuario
             chatMessages.innerHTML += `<div class="user-msg">${texto}</div>`;
             chatInput.value = '';
             chatMessages.scrollTop = chatMessages.scrollHeight;
 
             try {
-                
                 const response = await fetch(API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ mensaje: texto })
                 });
                 const data = await response.json();
-                
                 
                 chatMessages.innerHTML += `<div class="bot-msg">${data.respuesta}</div>`;
                 chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -135,6 +156,3 @@
             if (e.key === 'Enter') enviarMensaje(chatInput.value.trim());
         });
     </script>
-
-</body>
-</html>
